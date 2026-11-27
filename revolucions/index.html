@@ -244,6 +244,47 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
 .mtools button{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;font-size:15px}
 .pick.reg .opt b{font-size:19px}
 @media (max-width:480px){.bar{gap:6px}.ico{width:40px;height:40px}.bar .t h2{font-size:19px}}
+
+/* nous modes 27/11 */
+.big .mthumbm{width:100%;aspect-ratio:16/8;display:block;background:var(--ochre-soft)}
+.mthumbm .mtfill{fill:#e9b9a3}.mthumbm .mtline{fill:none;stroke:#8a2f28;stroke-width:7;stroke-linejoin:round}.mthumbm .mtax{stroke:var(--muted);stroke-width:3}
+.mtbox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:6px 8px;margin-bottom:12px}
+.mtsvg{width:100%;display:block}
+.mtfill{fill:#f3c9b8;opacity:.75}
+.mtline{fill:none;stroke:#8a2f28;stroke-width:5;stroke-linejoin:round}
+.mtax{stroke:var(--muted);stroke-width:2}
+.mtdash{stroke:var(--muted);stroke-dasharray:5 5;opacity:.6}
+.mtyr{font-size:14px;fill:var(--muted)}
+.mtlab{font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px}
+.mtvote{font-size:13px;fill:var(--ink)}
+.climber{transition:transform .7s ease-in-out}
+.clb{fill:var(--ochre);stroke:var(--panel);stroke-width:3}
+.clt{font-family:"Fredoka",sans-serif;font-size:13px;fill:#fff;font-weight:600}
+.mtq{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px}
+.mthead{display:flex;gap:12px;align-items:center;border-left:6px solid var(--c);padding-left:10px;margin-bottom:10px}
+.mthead img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.mthead b{display:block;font-family:"Fredoka",sans-serif;font-size:22px;color:var(--c)}
+.mtstop{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mtqt{text-align:center;margin:6px 0 12px}
+.mtqt b{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,26px);color:var(--brown)}
+.mtopts{display:grid;gap:10px}
+.mtopt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left}
+.mtopt b{display:block;font-size:19px}
+.mtopt .en{font-size:14px}
+.mtopt:hover{border-color:var(--ochre)}
+.mtopt.right{border-color:var(--ok);background:var(--ok-soft)}
+.mtopt.shake,.vbtn.shake{animation:shake .4s;border-color:var(--bad);background:var(--bad-soft)}
+.vcard{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--panel);border:2px solid var(--ochre);border-radius:16px;padding:18px;margin-bottom:14px}
+.vcard b{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(22px,4vw,30px);color:var(--brown)}
+.vic{font-size:56px;line-height:1}
+.vyear{text-align:center;background:var(--ochre-soft);border-radius:12px;padding:8px 14px}
+.vyear b{font-size:34px}.vyear span{display:block;font-size:15px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vbtn{border:3px solid var(--line);background:var(--panel);border-radius:16px;padding:18px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:28px}
+.vbtn .en{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:15px}
+.vbtn.yes{border-color:var(--ok);color:var(--ok)}.vbtn.no{border-color:var(--bad);color:var(--bad)}
+.log div.miss{background:var(--bad-soft);border-color:var(--bad)}
+@media (max-width:560px){.vcard{grid-template-columns:auto 1fr}.vyear{grid-column:1/-1}.mthead img{width:80px}}
 </style>
 </head>
 <body>
@@ -482,6 +523,8 @@ function home() {
    <button class="big" data-g="pairs"><img src="${IMG.CIUTADA}" alt=""><div class="bt"><b>Parelles</b><span class="en">Pairs</span><span>Uneix cada imatge amb la seva paraula.</span></div></button>
    <button class="big" data-g="abans"><img src="${IMG.SUBDIT}" alt=""><div class="bt"><b>Abans o després?</b><span class="en">Before or after?</span><span>Antic Règim o règim liberal? Compte, que hi ha trampes!</span></div></button>
    <button class="big" data-g="order"><img src="${IMG.BASTILLA}" alt=""><div class="bt"><b>Ordena la Revolució</b><span class="en">Put the Revolution in order</span><span>Posa els fets en ordre, de 1789 a 1799.</span></div></button>
+   <button class="big" data-g="muntanya">${mtSvg(0, 'mthumbm')}<div class="bt"><b>Puja la muntanya</b><span class="en">Climb the mountain · Nou!</span><span>Puja i baixa amb la Revolució, etapa a etapa.</span></div></button>
+   <button class="big" data-g="vota"><img src="${IMG.VOT}" alt=""><div class="bt"><b>Vota o no vota?</b><span class="en">Votes or doesn't vote? · Nou!</span><span>Qui pot votar? Depèn de l'any… i de si ets home o dona.</span></div></button>
    <button class="big wide" data-g="map">${mapSvg('all', 'mthumb')}<div class="bt"><b>Mapa d'Europa</b><span class="en">Map of Europe</span><span>Aprèn on són els països d'Europa d'avui.</span></div></button>
   </div>`;
   app.querySelector('[data-g="study"]').onclick = () => study('voc');
@@ -489,6 +532,8 @@ function home() {
   app.querySelector('[data-g="order"]').onclick = () => howto('ordena', order);
   app.querySelector('[data-g="abans"]').onclick = () => howto('abans', abans);
   app.querySelector('[data-g="map"]').onclick = pickMap;
+  app.querySelector('[data-g="muntanya"]').onclick = () => howto('muntanya', muntanya);
+  app.querySelector('[data-g="vota"]').onclick = () => howto('vota', vota);
   wireSnd(); window.scrollTo(0, 0);
 }
 
@@ -871,6 +916,197 @@ function study(tab) {
     tst.classList.toggle('on', on);
   };
   box.querySelectorAll('.fx').forEach(f => f.onclick = () => { if (box.classList.contains('testing')) f.classList.toggle('show'); });
+}
+
+
+/* ===== NOUS MODES (27/11): Puja la muntanya · Vota o no vota? ===== */
+HOWTO.muntanya = {title:"Puja la muntanya", en:"Climb the mountain", steps:[
+  ["La Revolució és com una muntanya: primer puja (més canvis) i després baixa.", "The Revolution is like a mountain: first it goes up (more changes), then down."],
+  ["A cada parada hi ha dues preguntes.", "At each stop there are two questions."],
+  ["Clica la resposta correcta.", "Click the right answer."],
+  ["Si t'equivoques, surt una pista. Torna-ho a provar.", "If you are wrong, a hint appears. Try again."],
+  ["Si encertes a la primera, guanyes una estrella ★.", "If you get it right the first time, you win a star ★."],
+  ["Arriba fins al final: 1799!", "Get to the end: 1799!"]
+]};
+HOWTO.vota = {title:"Vota o no vota?", en:"Votes or doesn't vote?", steps:[
+  ["Surt una persona i un any.", "A person and a year appear."],
+  ["Pensa: aquesta persona pot votar aquell any?", "Think: can this person vote in that year?"],
+  ["Clica VOTA o NO VOTA.", "Click VOTES or DOESN'T VOTE."],
+  ["Després et diem per què. Llegeix-ho!", "Then we tell you why. Read it!"],
+  ["Són 10 persones. Quantes n'encertes?", "There are 10 people. How many can you get right?"]
+]};
+
+const MT_STOPS = [
+  {y:1789.0, lv:0, ca:"Antic Règim", en:"Old Regime", c:"#8a7a66"},
+  {y:1789.5, lv:1, ca:"1 · Assemblea Nacional", en:"National Assembly", d:"1789", img:"ESTATS_GENERALS", c:"#3b6ea5",
+   mana:"El rei", vota:"Per estament", qs:[
+    {q:"El rei convoca els Estats Generals. Com es vota?", e:"How do they vote?", o:[["Per estament: cada estament, un vot","By estate"],["Per persona: cada diputat, un vot","By person"],["No es vota","No vote"]], h:["Pensa en el 2 a 1: clergat i noblesa guanyen sempre.","Think of 2 against 1."]},
+    {q:"El tercer estat vol votar per persona i el rei diu que no. Què fa el tercer estat?", e:"What does the Third Estate do?", o:[["Es declara Assemblea Nacional","Declares itself National Assembly"],["Fa un cop d'estat","Makes a coup"],["Se'n torna a casa","Goes home"]], h:["Vol representar tota la nació i fer una Constitució.","It wants to represent the whole nation."]}]},
+  {y:1790.6, lv:2.4, ca:"2 · Constituent", en:"Constituent Assembly", d:"1789-1791", img:"BASTILLA", c:"#2e8b6f",
+   mana:"La burgesia (i el rei, amb menys poder)", vota:"Homes amb diners", qs:[
+    {q:"14 de juliol de 1789. Què passa a París?", e:"What happens in Paris?", o:[["El poble assalta la Bastilla","The people storm the Bastille"],["Executen el rei","The king is executed"],["El rei fuig a Varennes","The king flees to Varennes"]], h:["És una fortalesa presó, símbol del poder del rei.","It is a fortress prison."]},
+    {q:"Constitució de 1791. Qui vota?", e:"Who votes?", o:[["Només els homes que tenen diners","Only men with money"],["Tots els homes","All men"],["Homes i dones","Men and women"]], h:["És el sufragi censatari.","It is census suffrage."]}]},
+  {y:1792.0, lv:3.1, ca:"3 · Legislativa", en:"Legislative Assembly", d:"1791-1792", img:"TULLERIES", c:"#c98a1b",
+   mana:"La burgesia", vota:"Homes amb diners", qs:[
+    {q:"1792. Qui ataca el palau del rei?", e:"Who attacks the king's palace?", o:[["Els sans-culottes","The sans-culottes"],["Els nobles","The nobles"],["Napoleó","Napoleon"]], h:["És gent senzilla de París.","Ordinary people of Paris."]},
+    {q:"Juny de 1791, just abans d'aquesta etapa. Què fa el rei?", e:"What does the king do?", o:[["Intenta fugir i l'atrapen a Varennes","Tries to flee, caught at Varennes"],["Fa una Constitució","Makes a constitution"],["Guanya una guerra","Wins a war"]], h:["Després d'això, la gent ja no confia en el rei.","After this, people do not trust the king."]}]},
+  {y:1793.4, lv:5, ca:"4 · Convenció", en:"Convention", d:"1792-1794", img:"ROBESPIERRE", c:"#b8413a", top:true,
+   mana:"Primer girondins, després jacobins", vota:"TOTS els homes", qs:[
+    {q:"A la Convenció, qui vota?", e:"Who votes?", o:[["Tots els homes, rics i pobres","All men, rich and poor"],["Només els homes que tenen diners","Only men with money"],["Homes i dones","Men and women"]], h:["És el sufragi universal masculí. Compte amb les dones!","Universal male suffrage."]},
+    {q:"Com es diu l'època en què executen milers de persones a la guillotina?", e:"What is the period called?", o:[["El Terror","The Terror"],["El Directori","The Directory"],["L'Antic Règim","The Old Regime"]], h:["Mana Robespierre, amb els jacobins.","Robespierre rules."]}]},
+  {y:1797.0, lv:2.4, ca:"5 · Directori", en:"Directory", d:"1795-1799", img:"DIRECTORI", c:"#6b5aa6",
+   mana:"La burgesia moderada", vota:"Homes amb diners", qs:[
+    {q:"Quantes persones governen el Directori?", e:"How many people rule?", o:[["Cinc","Five"],["Una","One"],["Tres","Three"]], h:["Mira la imatge i compta-les.","Look at the picture and count."]},
+    {q:"Amb el Directori, qui vota?", e:"Who votes?", o:[["Només els homes que tenen diners","Only men with money"],["Tots els homes","All men"],["Ningú","Nobody"]], h:["Torna a manar la burgesia moderada.","The moderate bourgeoisie rules again."]}]},
+  {y:1799.0, lv:1.4, ca:"Napoleó", en:"Napoleon", d:"1799", img:"COP_ESTAT", c:"#4a4a4a",
+   mana:"Napoleó, sol", vota:"Voten, però mana ell", qs:[
+    {q:"1799. Com agafa el poder Napoleó?", e:"How does Napoleon take power?", o:[["Amb un cop d'estat","With a coup d'état"],["Guanyant unes eleccions","Winning an election"],["L'escull el rei","The king chooses him"]], h:["Pren el poder per la força.","He takes power by force."]},
+    {q:"Amb Napoleó, s'ha tornat a l'Antic Règim?", e:"Is it the Old Regime again?", o:[["No del tot","Not completely"],["Sí, del tot","Yes, completely"],["No: ara és una democràcia","No: now it is a democracy"]], h:["Mana un sol home, però no tornen els privilegis i hi ha Constitució.","One man rules, but privileges do not come back."]}]}
+];
+const MT = {W:760, H:340, x0:230, x1:580, yb:295, yt:62};
+const mtX = y => MT.x0 + (y - 1789) / 10 * (MT.x1 - MT.x0);
+const mtY = l => MT.yb - l / 5 * (MT.yb - MT.yt);
+function mtSvg(reached, cls) {
+  const pts = MT_STOPS.map(s => `${mtX(s.y).toFixed(1)} ${mtY(s.lv).toFixed(1)}`);
+  const path = 'M ' + pts.join(' L ');
+  let o = `<svg class="${cls || 'mtsvg'}" viewBox="0 0 ${MT.W} ${MT.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  o += `<path d="${path} L ${mtX(1799)} ${MT.yb} L ${mtX(1789)} ${MT.yb} Z" class="mtfill"/>`;
+  o += ` <line x1="${MT.x0}" y1="${MT.yb}" x2="${MT.x1 + 20}" y2="${MT.yb}" class="mtax"/>`;
+  if (cls) return o + `<path d="${path}" class="mtline"/></svg>`;
+  [1789, 1791, 1793, 1795, 1797, 1799].forEach(y => o += `<text x="${mtX(y)}" y="${MT.yb + 22}" class="mtyr" text-anchor="middle">${y}</text>`);
+  o += `<line x1="${mtX(1789)}" y1="${MT.yb - 1}" x2="${mtX(1799)}" y2="${MT.yb - 1}" class="mtdash"/>`;
+  o += `<path d="${path}" class="mtline"/>`;
+  MT_STOPS.forEach((s, i) => {
+    const x = mtX(s.y), y = mtY(s.lv), done = i <= reached;
+    o += `<circle cx="${x}" cy="${y}" r="10" fill="${done ? s.c : 'var(--panel)'}" stroke="${s.c}" stroke-width="3"/>`;
+    if (done) {
+      const OFF = [[-18, 6, 'end'], [-16, -2, 'end'], [-16, -2, 'end'], [-16, -8, 'end'], [0, -42, 'middle'], [16, -30, 'start'], [18, -2, 'start']];
+      const [dx, dy, anc] = OFF[i];
+      o += `<text x="${x + dx}" y="${y + dy}" class="mtlab" text-anchor="${anc}" fill="${s.c}">${s.ca}</text>`;
+      if (i > 0) o += `<text x="${x + dx}" y="${y + dy + 16}" class="mtvote" text-anchor="${anc}">Vota: ${s.vota}</text>`;
+    }
+  });
+  return o + `<g id="climber" class="climber" style="transform:translate(${mtX(MT_STOPS[Math.max(reached, 0)].y)}px,${mtY(MT_STOPS[Math.max(reached, 0)].lv)}px)"><circle r="15" class="clb"/><text y="6" text-anchor="middle" class="clt">TU</text></g></svg>`;
+}
+
+function muntanya() {
+  BACK = home;
+  let stop = 1, qi = 0, stars = 0, firstTry = true, busy = false;
+  const total = MT_STOPS.slice(1).reduce((a, s) => a + s.qs.length, 0);
+  app.innerHTML = bar('Puja la muntanya', 'Climb the mountain', true) + `
+   <div class="status"><span>Pregunta · Question: <b id="c">1</b> / ${total}</span><span>Estrelles · Stars: <b id="s">0</b> ★</span></div>
+   <div class="mtbox" id="mt">${mtSvg(0)}</div>
+   <div class="mtq" id="q"></div>
+   <div class="msg" id="msg"></div><div class="log"></div>`;
+  wire(); app.querySelector('[data-act="help"]').onclick = () => howto('muntanya', muntanya);
+  const q = app.querySelector('#q'), msg = app.querySelector('#msg'), mt = app.querySelector('#mt');
+  let n = 1;
+  const moveTo = i => { const g = mt.querySelector('#climber'); const s = MT_STOPS[i]; g.style.transform = `translate(${mtX(s.y)}px,${mtY(s.lv)}px)`; };
+  const show = () => {
+    const s = MT_STOPS[stop], cur = s.qs[qi];
+    firstTry = true;
+    const opts = shuffle(cur.o.map((o, i) => ({t: o[0], en: o[1], ok: i === 0})));
+    q.innerHTML = `<div class="mthead" style="--c:${s.c}"><img src="${IMG[s.img]}" alt=""><div><span class="mtstop">Parada ${stop} · ${s.d}</span><b>${s.top ? 'El cim! · ' : ''}${s.ca.replace(/^\d · /, '')}</b><span class="en">${s.en}</span></div></div>
+      <div class="mtqt"><b>${cur.q}</b><span class="en">${cur.e}</span></div>
+      <div class="mtopts">${opts.map((o, i) => `<button class="mtopt" data-ok="${o.ok ? 1 : 0}"><b>${o.t}</b><span class="en">${o.en}</span></button>`).join('')}</div>`;
+    app.querySelector('#c').textContent = n;
+    q.querySelectorAll('.mtopt').forEach(b => b.onclick = () => answer(b));
+  };
+  const answer = b => {
+    if (busy) return;
+    const s = MT_STOPS[stop], cur = s.qs[qi];
+    if (b.dataset.ok === '1') {
+      busy = true; sfx('ok'); b.classList.add('right');
+      if (firstTry) { stars++; app.querySelector('#s').textContent = stars; }
+      msg.className = 'msg ok'; msg.innerHTML = `Molt bé! ${firstTry ? '+1 ★' : ''} <span class="en">Well done!</span>`;
+      setTimeout(() => {
+        busy = false; qi++; n++;
+        if (qi >= s.qs.length) {
+          const d = document.createElement('div');
+          d.innerHTML = `<b>${s.ca} (${s.d})</b> · Mana: ${s.mana}. Vota: ${s.vota}.`;
+          app.querySelector('.log').prepend(d);
+          const reached = stop;
+          mt.innerHTML = mtSvg(reached - 1);
+          requestAnimationFrame(() => requestAnimationFrame(() => moveTo(reached)));
+          setTimeout(() => { mt.innerHTML = mtSvg(reached); }, 750);
+          stop++; qi = 0;
+          if (stop >= MT_STOPS.length) {
+            q.innerHTML = '<div class="mtqt"><b>Has arribat al final: 1799!</b><span class="en">You reached the end!</span></div>';
+            msg.className = 'msg'; msg.innerHTML = '';
+            const m = stars === total ? 'Perfecte! Totes a la primera.' : stars >= total - 3 ? 'Molt bé! Ho tens gairebé tot.' : 'Bona feina! Torna-hi a jugar per guanyar més estrelles.';
+            setTimeout(() => winBox(`Estrelles: <b>${stars} / ${total}</b> ★. ${m}<br>La Revolució puja fins a la Convenció i després baixa. <b>Ha tornat al principi? No del tot.</b><br><b>I recorda: les dones no voten en cap etapa.</b>`, muntanya), 900);
+            return;
+          }
+          msg.className = 'msg ok'; msg.innerHTML = `Següent parada! <span class="en">Next stop!</span>`;
+          setTimeout(show, 900);
+        } else show();
+      }, 700);
+    } else {
+      firstTry = false; sfx('bad');
+      b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 420);
+      msg.className = 'msg bad'; msg.innerHTML = `Pista: ${cur.h[0]} <span class="en">Hint: ${cur.h[1]}</span>`;
+    }
+  };
+  show();
+}
+
+const VPEOPLE = [
+  {ca:"Burgès ric", en:"Rich bourgeois man", ic:"🎩", man:true, rich:true},
+  {ca:"Advocat ric", en:"Rich lawyer (man)", ic:"📜", man:true, rich:true},
+  {ca:"Pagès pobre", en:"Poor peasant (man)", ic:"🌾", man:true, rich:false},
+  {ca:"Artesà pobre de París (sans-culotte)", en:"Poor craftsman of Paris", ic:"🔨", man:true, rich:false},
+  {ca:"Burgesa rica", en:"Rich bourgeois woman", ic:"👒", man:false, rich:true},
+  {ca:"Pagesa pobra", en:"Poor peasant woman", ic:"🧺", man:false, rich:false}
+];
+const VYEARS = [
+  {y:1791, amb:"Amb l'Assemblea Constituent", st:"Assemblea Constituent", en:"Constituent Assembly", univ:false, why:"només voten els homes que tenen diners (sufragi censatari)", wen:"only men with money vote"},
+  {y:1793, amb:"Amb la Convenció", st:"La Convenció", en:"The Convention", univ:true, why:"voten tots els homes, rics i pobres (sufragi universal masculí)", wen:"all men vote, rich and poor"},
+  {y:1795, amb:"Amb el Directori", st:"El Directori", en:"The Directory", univ:false, why:"tornen a votar només els homes que tenen diners", wen:"only men with money vote again"},
+  {y:1797, amb:"Amb el Directori", st:"El Directori", en:"The Directory", univ:false, why:"només voten els homes que tenen diners", wen:"only men with money vote"}
+];
+function vota() {
+  BACK = home;
+  const all = []; VPEOPLE.forEach(p => VYEARS.forEach(y => all.push({p, y, v: p.man && (y.univ || p.rich)})));
+  // 10 cartes: 5 voten i 5 no, amb almenys 2 dones
+  const yes = shuffle(all.filter(c => c.v)), no = shuffle(all.filter(c => !c.v));
+  const women = no.filter(c => !c.p.man).slice(0, 2), otherNo = shuffle(no.filter(c => !women.includes(c))).slice(0, 3);
+  const qs = shuffle(yes.slice(0, 5).concat(women, otherNo));
+  let k = 0, ok = 0, busy = false;
+  app.innerHTML = bar('Vota o no vota?', 'Votes or doesn\'t vote?', true) + `
+   <div class="status"><span>Persona · Person: <b id="c">1</b> / ${qs.length}</span><span>Encerts · Right: <b id="o">0</b></span></div>
+   <div class="vcard" id="q"></div>
+   <div class="vbtns"><button class="vbtn yes" data-v="1">✔ VOTA<span class="en">Votes</span></button><button class="vbtn no" data-v="0">✘ NO VOTA<span class="en">Doesn't vote</span></button></div>
+   <div class="msg" id="msg"></div><div class="log"></div>`;
+  wire(); app.querySelector('[data-act="help"]').onclick = () => howto('vota', vota);
+  const q = app.querySelector('#q'), msg = app.querySelector('#msg');
+  const show = () => {
+    const c = qs[k];
+    q.innerHTML = `<div class="vic">${c.p.ic}</div><div><b>${c.p.ca}</b><span class="en">${c.p.en}</span></div><div class="vyear"><b>${c.y.y}</b><span>${c.y.st}</span><span class="en">${c.y.en}</span></div>`;
+    app.querySelector('#c').textContent = k + 1;
+  };
+  show();
+  app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+    if (busy || k >= qs.length) return;
+    const c = qs[k], right = (b.dataset.v === '1') === c.v;
+    const why = !c.p.man
+      ? `${c.p.ca}: <b>NO VOTA</b>. Les dones no voten en cap etapa, ni si són riques. <span class="en">Women never vote.</span>`
+      : `${c.p.ca}, ${c.y.y}: <b>${c.v ? 'VOTA' : 'NO VOTA'}</b>. ${c.y.amb}, ${c.y.why}. <span class="en">${c.y.wen}.</span>`;
+    if (right) { ok++; sfx('ok'); app.querySelector('#o').textContent = ok; }
+    else { sfx('bad'); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 420); }
+    msg.className = 'msg ' + (right ? 'ok' : 'bad');
+    msg.innerHTML = (right ? 'Molt bé! ' : 'No! ') + why;
+    const d = document.createElement('div'); if (!right) d.className = 'miss'; d.innerHTML = (right ? '✔ ' : '✘ ') + why;
+    app.querySelector('.log').prepend(d);
+    busy = true;
+    setTimeout(() => {
+      busy = false; k++;
+      if (k === qs.length) {
+        q.innerHTML = '<div><b>Ja està!</b><span class="en">Done!</span></div>';
+        const m = ok === qs.length ? 'Perfecte!' : ok >= 8 ? 'Molt bé!' : 'Torna-hi: llegeix les explicacions de sota.';
+        winBox(`Encerts: <b>${ok} / ${qs.length}</b>. ${m}<br><b>Recorda:</b> a la Constituent i al Directori només voten els homes amb diners. A la Convenció, tots els homes. <b>Les dones, mai.</b>`, vota);
+      } else show();
+    }, right ? 1300 : 2600);
+  });
 }
 
 home();
